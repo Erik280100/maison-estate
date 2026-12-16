@@ -26,6 +26,8 @@ type Row = {
   beschreibung: string | null;
   /** Fehlt, solange Migration 014 noch nicht ausgeführt wurde */
   fotos?: string[] | null;
+  /** Fehlt, solange Migration 015 noch nicht ausgeführt wurde */
+  expose?: string | null;
 };
 
 const fromRow = (r: Row): Objekt => ({
@@ -47,6 +49,7 @@ const fromRow = (r: Row): Objekt => ({
   miete: r.miete == null ? null : Number(r.miete),
   beschreibung: r.beschreibung,
   fotos: r.fotos ?? [],
+  expose: r.expose ?? null,
   createdAt: r.created_at,
 });
 

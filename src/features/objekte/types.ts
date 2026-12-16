@@ -140,6 +140,8 @@ export type Objekt = {
   beschreibung: string | null;
   /** Pfade relativ zu /public, das letzte Bild ist meist der Grundriss */
   fotos?: string[];
+  /** Exposé-PDF, Pfad relativ zu /public */
+  expose?: string | null;
   createdAt: string;
 };
 

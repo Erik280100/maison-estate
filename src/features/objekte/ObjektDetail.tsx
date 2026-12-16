@@ -3,6 +3,8 @@
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import DownloadRounded from "@mui/icons-material/DownloadRounded";
 import Card from "@mui/material/Card";
 import Chip from "@mui/material/Chip";
 import CircularProgress from "@mui/material/CircularProgress";
@@ -165,6 +167,20 @@ export function ObjektDetail() {
           )}
         </Grid>
         <Grid size={{ xs: 12, lg: 4 }}>
+          {o.expose && (
+            <Button
+              component="a"
+              href={fotoUrl(o.expose)}
+              download={`Expose ${o.strasse ?? o.titel}.pdf`.replace(/\//g, "-")}
+              variant="contained"
+              color="secondary"
+              fullWidth
+              startIcon={<DownloadRounded />}
+              sx={{ mb: 2 }}
+            >
+              Exposé herunterladen (PDF)
+            </Button>
+          )}
           <Card>
             <Table size="medium">
               <TableBody>
