@@ -18,7 +18,64 @@ import { AppLink } from "@/components/ui/AppLink";
 import { formatArea, formatPrice } from "@/lib/format";
 import { loadObjekt } from "./api";
 import { finanzierung, REFERENZ_HINWEIS } from "./finanzierung";
-import { ART, LABELS, type Objekt, type ObjektArt } from "./types";
+import { ART, fotoUrl, LABELS, type Objekt, type ObjektArt } from "./types";
+
+function Galerie({ fotos, titel }: { fotos: string[]; titel: string }) {
+  const [aktiv, setAktiv] = useState(0);
+  if (fotos.length === 0)
+    return (
+      <Box
+        sx={{
+          aspectRatio: "16 / 10",
+          display: "grid",
+          placeItems: "center",
+          borderRadius: 3,
+          color: "secondary.main",
+          background: "linear-gradient(135deg, #172a52, #0f1f3d)",
+        }}
+      >
+        Fotos folgen
+      </Box>
+    );
+  return (
+    <>
+      <Box
+        component="img"
+        src={fotoUrl(fotos[aktiv])}
+        alt={`${titel} – Bild ${aktiv + 1} von ${fotos.length}`}
+        sx={{ width: "100%", aspectRatio: "16 / 10", objectFit: "contain", borderRadius: 3, bgcolor: "#0f1f3d", display: "block" }}
+      />
+      {fotos.length > 1 && (
+        <Stack direction="row" useFlexGap spacing={1} sx={{ mt: 1.5, flexWrap: "wrap" }}>
+          {fotos.map((f, i) => (
+            <Box
+              key={f}
+              component="img"
+              src={fotoUrl(f)}
+              alt={`Vorschau ${i + 1}`}
+              loading="lazy"
+              role="button"
+              tabIndex={0}
+              onClick={() => setAktiv(i)}
+              onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && setAktiv(i)}
+              sx={{
+                width: 88,
+                height: 60,
+                objectFit: "cover",
+                borderRadius: 1,
+                cursor: "pointer",
+                opacity: i === aktiv ? 1 : 0.6,
+                outline: i === aktiv ? "2px solid" : "none",
+                outlineColor: "secondary.main",
+                "&:hover": { opacity: 1 },
+              }}
+            />
+          ))}
+        </Stack>
+      )}
+    </>
+  );
+}
 
 export function ObjektDetail() {
   const params = useSearchParams();
@@ -102,18 +159,7 @@ export function ObjektDetail() {
       </Stack>
       <Grid container spacing={4} sx={{ mt: 1 }}>
         <Grid size={{ xs: 12, lg: 8 }}>
-          <Box
-            sx={{
-              aspectRatio: "16 / 10",
-              display: "grid",
-              placeItems: "center",
-              borderRadius: 3,
-              color: "secondary.main",
-              background: "linear-gradient(135deg, #172a52, #0f1f3d)",
-            }}
-          >
-            Fotos folgen
-          </Box>
+          <Galerie key={o.id} fotos={o.fotos ?? []} titel={o.titel} />
           {o.beschreibung && (
             <Typography sx={{ mt: 4, lineHeight: 1.8 }}>{o.beschreibung}</Typography>
           )}

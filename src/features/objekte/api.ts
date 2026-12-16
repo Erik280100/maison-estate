@@ -24,6 +24,8 @@ type Row = {
   /** Fehlt, solange Migration 009 noch nicht ausgeführt wurde */
   miete?: number | string | null;
   beschreibung: string | null;
+  /** Fehlt, solange Migration 014 noch nicht ausgeführt wurde */
+  fotos?: string[] | null;
 };
 
 const fromRow = (r: Row): Objekt => ({
@@ -44,6 +46,7 @@ const fromRow = (r: Row): Objekt => ({
   zustand: r.zustand ?? null,
   miete: r.miete == null ? null : Number(r.miete),
   beschreibung: r.beschreibung,
+  fotos: r.fotos ?? [],
   createdAt: r.created_at,
 });
 

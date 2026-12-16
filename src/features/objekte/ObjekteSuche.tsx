@@ -30,7 +30,7 @@ import { loadObjekte, type LoadResult } from "./api";
 import { activeFilterCount, applyFilter, emptyFilter, type Filter, type SortKey } from "./filter";
 import { finanzierung } from "./finanzierung";
 import { FilterPanel } from "./FilterPanel";
-import { ART, LABELS, type Objekt, type ObjektArt, type ObjektStatus } from "./types";
+import { ART, fotoUrl, LABELS, type Objekt, type ObjektArt, type ObjektStatus } from "./types";
 
 const statusColor: Record<ObjektStatus, "success" | "warning" | "default"> = {
   verfuegbar: "success",
@@ -59,18 +59,28 @@ function ObjektZeile({ o, art }: { o: Objekt; art: ObjektArt }) {
             alignItems: "stretch",
           }}
         >
-          <Box
-            sx={{
-              minHeight: { xs: 160, sm: 140 },
-              display: "grid",
-              placeItems: "center",
-              color: "secondary.main",
-              background: "linear-gradient(135deg, #172a52, #0f1f3d)",
-              fontSize: 13,
-            }}
-          >
-            Foto folgt
-          </Box>
+          {o.fotos?.[0] ? (
+            <Box
+              component="img"
+              src={fotoUrl(o.fotos[0])}
+              alt={o.titel}
+              loading="lazy"
+              sx={{ width: "100%", height: "100%", minHeight: { xs: 160, sm: 140 }, maxHeight: { xs: 240, sm: "none" }, objectFit: "cover", display: "block" }}
+            />
+          ) : (
+            <Box
+              sx={{
+                minHeight: { xs: 160, sm: 140 },
+                display: "grid",
+                placeItems: "center",
+                color: "secondary.main",
+                background: "linear-gradient(135deg, #172a52, #0f1f3d)",
+                fontSize: 13,
+              }}
+            >
+              Foto folgt
+            </Box>
+          )}
           <CardContent sx={{ p: 2.5, minWidth: 0 }}>
             <Typography variant="overline" color="text.secondary">
               {o.plz} {o.ort}
