@@ -18,30 +18,32 @@ import { AppLink } from "@/components/ui/AppLink";
 import { formatArea, formatPrice } from "@/lib/format";
 import { loadObjekt } from "./api";
 import { finanzierung, REFERENZ_HINWEIS } from "./finanzierung";
-import { LABELS, type Objekt } from "./types";
-
-const back = (
-  <AppLink
-    href="/intern/objekte/"
-    variant="body2"
-    sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, color: "secondary.dark" }}
-  >
-    <ArrowBackRounded fontSize="small" /> Alle Objekte
-  </AppLink>
-);
+import { ART, LABELS, type Objekt, type ObjektArt } from "./types";
 
 export function ObjektDetail() {
-  const id = useSearchParams().get("id");
+  const params = useSearchParams();
+  const id = params.get("id");
+  const art: ObjektArt = params.get("art") === "vermittlung" ? "vermittlung" : "eigen";
   const [loaded, setLoaded] = useState<{ id: string; objekt: Objekt | null } | null>(null);
+
+  const back = (
+    <AppLink
+      href={ART[art].href}
+      variant="body2"
+      sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, color: "secondary.dark" }}
+    >
+      <ArrowBackRounded fontSize="small" /> Zurück zu {ART[art].titel}
+    </AppLink>
+  );
 
   useEffect(() => {
     if (!id) return;
     let alive = true;
-    loadObjekt(id).then((o) => alive && setLoaded({ id, objekt: o }));
+    loadObjekt(id, art).then((o) => alive && setLoaded({ id, objekt: o }));
     return () => {
       alive = false;
     };
-  }, [id]);
+  }, [id, art]);
 
   // undefined = lädt noch, null = nicht gefunden
   const objekt: Objekt | null | undefined = !id ? null : loaded?.id === id ? loaded.objekt : undefined;

@@ -1,14 +1,19 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ElementType, type ReactNode } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import Menu from "@mui/material/Menu";
+import MenuItem from "@mui/material/MenuItem";
 import Stack from "@mui/material/Stack";
 import Toolbar from "@mui/material/Toolbar";
 import { ThemeProvider } from "@mui/material/styles";
+import ExpandMoreRounded from "@mui/icons-material/ExpandMoreRounded";
 import LogoutRounded from "@mui/icons-material/LogoutRounded";
+import { ART } from "@/features/objekte/types";
 import { AuthProvider, useAuth } from "@/components/auth/AuthProvider";
 import { RequireAuth } from "@/components/auth/RequireAuth";
 import { Container } from "@/components/layout/Container";
@@ -16,11 +21,49 @@ import { AppLink, LinkButton } from "@/components/ui/AppLink";
 import { brand, darkTheme } from "@/theme/theme";
 
 const links = [
-  { href: "/intern/objekte/", label: "Objekte" },
   { href: "/intern/todos/", label: "To-dos" },
   { href: "/intern/rechner/", label: "Rechner" },
   { href: "/intern/buchhaltung/", label: "Buchhaltung" },
 ];
+
+const objektLinks = [
+  { href: ART.eigen.href, label: ART.eigen.titel },
+  { href: ART.vermittlung.href, label: ART.vermittlung.titel },
+];
+
+const NextLink = Link as ElementType;
+
+function ObjekteMenu({ path }: { path: string }) {
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  const aktiv = path.startsWith("/intern/objekte");
+  return (
+    <>
+      <Button
+        color="inherit"
+        aria-haspopup="menu"
+        aria-expanded={anchor ? "true" : undefined}
+        endIcon={<ExpandMoreRounded />}
+        onClick={(e) => setAnchor(e.currentTarget)}
+        sx={{ color: aktiv ? "secondary.main" : "text.primary" }}
+      >
+        Objekte
+      </Button>
+      <Menu anchorEl={anchor} open={Boolean(anchor)} onClose={() => setAnchor(null)}>
+        {objektLinks.map((l) => (
+          <MenuItem
+            key={l.href}
+            component={NextLink}
+            href={l.href}
+            selected={path.startsWith(l.href.slice(0, -1))}
+            onClick={() => setAnchor(null)}
+          >
+            {l.label}
+          </MenuItem>
+        ))}
+      </Menu>
+    </>
+  );
+}
 
 function Bar() {
   const { session, signOut } = useAuth();
@@ -41,6 +84,7 @@ function Bar() {
               </Box>
             </AppLink>
             <Stack direction="row" spacing={0.5} sx={{ flex: 1 }}>
+              <ObjekteMenu path={path} />
               {links.map((l) => (
                 <LinkButton
                   key={l.href}

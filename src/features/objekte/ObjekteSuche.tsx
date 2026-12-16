@@ -30,7 +30,7 @@ import { loadObjekte, type LoadResult } from "./api";
 import { activeFilterCount, applyFilter, emptyFilter, type Filter, type SortKey } from "./filter";
 import { finanzierung } from "./finanzierung";
 import { FilterPanel } from "./FilterPanel";
-import { LABELS, type Objekt, type ObjektStatus } from "./types";
+import { ART, LABELS, type Objekt, type ObjektArt, type ObjektStatus } from "./types";
 
 const statusColor: Record<ObjektStatus, "success" | "warning" | "default"> = {
   verfuegbar: "success",
@@ -38,7 +38,7 @@ const statusColor: Record<ObjektStatus, "success" | "warning" | "default"> = {
   verkauft: "default",
 };
 
-function ObjektZeile({ o }: { o: Objekt }) {
+function ObjektZeile({ o, art }: { o: Objekt; art: ObjektArt }) {
   const alle = [
     LABELS[o.objekttyp],
     ...(o.zustand ? [LABELS[o.zustand]] : []),
@@ -51,7 +51,7 @@ function ObjektZeile({ o }: { o: Objekt }) {
   const tags = alle.length > MAX ? [...alle.slice(0, MAX), `+${alle.length - MAX}`] : alle;
   return (
     <Card sx={{ "&:hover": { boxShadow: 6, borderColor: "secondary.main" } }}>
-      <LinkCardActionArea href={`/intern/objekte/detail/?id=${o.id}`}>
+      <LinkCardActionArea href={`/intern/objekte/detail/?art=${art}&id=${o.id}`}>
         <Box
           sx={{
             display: "grid",
@@ -138,18 +138,19 @@ function ObjektZeile({ o }: { o: Objekt }) {
   );
 }
 
-export function ObjekteSuche() {
+export function ObjekteSuche({ art }: { art: ObjektArt }) {
   const [data, setData] = useState<LoadResult | null>(null);
   const [filter, setFilter] = useState<Filter>(emptyFilter);
   const [showFilter, setShowFilter] = useState(true);
+  const meta = ART[art];
 
   useEffect(() => {
     let alive = true;
-    loadObjekte().then((r) => alive && setData(r));
+    loadObjekte(art).then((r) => alive && setData(r));
     return () => {
       alive = false;
     };
-  }, []);
+  }, [art]);
 
   const treffer = useMemo(() => (data ? applyFilter(data.objekte, filter) : []), [data, filter]);
   const count = activeFilterCount(filter);
@@ -157,7 +158,7 @@ export function ObjekteSuche() {
   return (
     <>
       <Typography variant="h3" component="h1">
-        Objekte
+        {meta.titel}
       </Typography>
       <Typography color="text.secondary" sx={{ mt: 1 }}>
         Suchen und filtern.
@@ -165,8 +166,10 @@ export function ObjekteSuche() {
 
       {data?.demo && (
         <Alert severity="info" sx={{ mt: 3 }}>
-          <strong>Beispieldaten.</strong> Die Tabelle „objekte“ gibt es in Supabase noch nicht. Führe{" "}
-          <code>supabase/001_objekte.sql</code> im SQL Editor aus, dann erscheinen hier eure echten Objekte.
+          {art === "eigen" && <strong>Beispieldaten. </strong>}
+          Die Tabelle „{meta.tabelle}“ gibt es in Supabase noch nicht. Führe{" "}
+          <code>supabase/{meta.migration}</code> im SQL Editor aus, dann erscheinen hier eure echten{" "}
+          {meta.kurz}.
         </Alert>
       )}
       {data?.error && (
@@ -261,7 +264,7 @@ export function ObjekteSuche() {
         {!data &&
           [0, 1, 2].map((i) => <Skeleton key={i} variant="rounded" height={150} />)}
         {treffer.map((o) => (
-          <ObjektZeile key={o.id} o={o} />
+          <ObjektZeile key={o.id} o={o} art={art} />
         ))}
         {data && !data.error && treffer.length === 0 && (
           <Card sx={{ p: 6, textAlign: "center" }}>

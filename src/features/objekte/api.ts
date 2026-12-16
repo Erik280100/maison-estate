@@ -1,6 +1,6 @@
 import { getSupabase } from "@/lib/supabase";
 import { demoObjekte } from "./demo";
-import type { Objekt } from "./types";
+import { ART, type Objekt, type ObjektArt } from "./types";
 
 type Row = {
   id: string;
@@ -57,26 +57,27 @@ export type LoadResult = {
 // PostgREST: Tabelle nicht gefunden (PGRST205) bzw. Postgres undefined_table (42P01)
 const isMissingTable = (code?: string) => code === "PGRST205" || code === "42P01";
 
-export async function loadObjekte(): Promise<LoadResult> {
+export async function loadObjekte(art: ObjektArt): Promise<LoadResult> {
   const supabase = getSupabase();
   if (!supabase) return { objekte: [], demo: false, error: "Supabase ist nicht konfiguriert." };
 
   const { data, error } = await supabase
-    .from("objekte")
+    .from(ART[art].tabelle)
     .select("*")
     .order("created_at", { ascending: false });
 
   if (error) {
-    if (isMissingTable(error.code)) return { objekte: demoObjekte, demo: true, error: null };
+    // Beispieldaten gibt es nur für die eigenen Objekte
+    if (isMissingTable(error.code)) return { objekte: art === "eigen" ? demoObjekte : [], demo: true, error: null };
     return { objekte: [], demo: false, error: "Objekte konnten nicht geladen werden." };
   }
   return { objekte: (data as Row[]).map(fromRow), demo: false, error: null };
 }
 
-export async function loadObjekt(id: string): Promise<Objekt | null> {
+export async function loadObjekt(id: string, art: ObjektArt): Promise<Objekt | null> {
   if (id.startsWith("demo-")) return demoObjekte.find((o) => o.id === id) ?? null;
   const supabase = getSupabase();
   if (!supabase) return null;
-  const { data } = await supabase.from("objekte").select("*").eq("id", id).maybeSingle();
+  const { data } = await supabase.from(ART[art].tabelle).select("*").eq("id", id).maybeSingle();
   return data ? fromRow(data as Row) : null;
 }

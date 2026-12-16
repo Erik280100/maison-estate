@@ -96,6 +96,29 @@ export const LABELS: Record<string, string> = {
   verkauft: "Verkauft",
 };
 
+/** eigen = Tabelle "objekte", vermittlung = Tabelle "vermittlungsobjekte" */
+export type ObjektArt = "eigen" | "vermittlung";
+
+export const ART: Record<
+  ObjektArt,
+  { tabelle: string; titel: string; kurz: string; href: string; migration: string }
+> = {
+  eigen: {
+    tabelle: "objekte",
+    titel: "Eigene Objekte",
+    kurz: "eigenen Objekte",
+    href: "/intern/objekte/eigene/",
+    migration: "001_objekte.sql",
+  },
+  vermittlung: {
+    tabelle: "vermittlungsobjekte",
+    titel: "Vermittlungsobjekte",
+    kurz: "Vermittlungsobjekte",
+    href: "/intern/objekte/vermittlung/",
+    migration: "012_vermittlungsobjekte.sql",
+  },
+};
+
 export type Objekt = {
   id: string;
   titel: string;

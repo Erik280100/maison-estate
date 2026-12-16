@@ -1,6 +1,7 @@
 import Typography from "@mui/material/Typography";
 import AccountBalanceRounded from "@mui/icons-material/AccountBalanceRounded";
 import ApartmentRounded from "@mui/icons-material/ApartmentRounded";
+import HandshakeRounded from "@mui/icons-material/HandshakeRounded";
 import ChecklistRounded from "@mui/icons-material/ChecklistRounded";
 import CalculateRounded from "@mui/icons-material/CalculateRounded";
 import { bereiche, rechner } from "@/features/rechner/registry";
@@ -8,11 +9,18 @@ import { Kacheln } from "./Kacheln";
 
 const tiles = [
   {
-    href: "/intern/objekte/",
+    href: "/intern/objekte/eigene/",
     kicker: "Verwaltung",
-    title: "Objekte",
-    text: "Immobilien suchen und filtern nach Ort, PLZ, Preis, Fläche, Zimmer, Typ und Ausstattung.",
+    title: "Eigene Objekte",
+    text: "Eigene Immobilien suchen und filtern nach Ort, PLZ, Preis, Fläche, Zimmer, Typ und Ausstattung.",
     icon: <ApartmentRounded />,
+  },
+  {
+    href: "/intern/objekte/vermittlung/",
+    kicker: "Verwaltung",
+    title: "Vermittlungsobjekte",
+    text: "Objekte, die ihr für Dritte vermittelt, getrennt von den eigenen Objekten.",
+    icon: <HandshakeRounded />,
   },
   {
     href: "/intern/todos/",
