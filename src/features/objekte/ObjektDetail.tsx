@@ -20,7 +20,7 @@ import { AppLink } from "@/components/ui/AppLink";
 import { formatArea, formatPrice } from "@/lib/format";
 import { loadObjekt } from "./api";
 import { finanzierung, REFERENZ_HINWEIS } from "./finanzierung";
-import { ART, fotoUrl, LABELS, type Objekt, type ObjektArt } from "./types";
+import { ART, LABELS, type Objekt, type ObjektArt } from "./types";
 
 function Galerie({ fotos, titel }: { fotos: string[]; titel: string }) {
   const [aktiv, setAktiv] = useState(0);
@@ -43,7 +43,7 @@ function Galerie({ fotos, titel }: { fotos: string[]; titel: string }) {
     <>
       <Box
         component="img"
-        src={fotoUrl(fotos[aktiv])}
+        src={fotos[aktiv]}
         alt={`${titel} – Bild ${aktiv + 1} von ${fotos.length}`}
         sx={{ width: "100%", aspectRatio: "16 / 10", objectFit: "contain", borderRadius: 3, bgcolor: "#0f1f3d", display: "block" }}
       />
@@ -53,7 +53,7 @@ function Galerie({ fotos, titel }: { fotos: string[]; titel: string }) {
             <Box
               key={f}
               component="img"
-              src={fotoUrl(f)}
+              src={f}
               alt={`Vorschau ${i + 1}`}
               loading="lazy"
               role="button"
@@ -170,8 +170,7 @@ export function ObjektDetail() {
           {o.expose && (
             <Button
               component="a"
-              href={fotoUrl(o.expose)}
-              download={`Expose ${o.strasse ?? o.titel}.pdf`.replace(/\//g, "-")}
+              href={o.expose}
               variant="contained"
               color="secondary"
               fullWidth

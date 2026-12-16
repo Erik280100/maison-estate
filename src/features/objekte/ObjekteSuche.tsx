@@ -30,7 +30,7 @@ import { loadObjekte, type LoadResult } from "./api";
 import { activeFilterCount, applyFilter, emptyFilter, type Filter, type SortKey } from "./filter";
 import { finanzierung } from "./finanzierung";
 import { FilterPanel } from "./FilterPanel";
-import { ART, fotoUrl, LABELS, type Objekt, type ObjektArt, type ObjektStatus } from "./types";
+import { ART, LABELS, type Objekt, type ObjektArt, type ObjektStatus } from "./types";
 
 const statusColor: Record<ObjektStatus, "success" | "warning" | "default"> = {
   verfuegbar: "success",
@@ -62,7 +62,7 @@ function ObjektZeile({ o, art }: { o: Objekt; art: ObjektArt }) {
           {o.fotos?.[0] ? (
             <Box
               component="img"
-              src={fotoUrl(o.fotos[0])}
+              src={o.fotos[0]}
               alt={o.titel}
               loading="lazy"
               sx={{ width: "100%", height: "100%", minHeight: { xs: 160, sm: 140 }, maxHeight: { xs: 240, sm: "none" }, objectFit: "cover", display: "block" }}

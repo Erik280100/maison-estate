@@ -1,4 +1,5 @@
 import { getSupabase } from "@/lib/supabase";
+import { mitDateien, mitTitelbild } from "./dateien";
 import { demoObjekte } from "./demo";
 import { ART, type Objekt, type ObjektArt } from "./types";
 
@@ -77,7 +78,7 @@ export async function loadObjekte(art: ObjektArt): Promise<LoadResult> {
     if (isMissingTable(error.code)) return { objekte: art === "eigen" ? demoObjekte : [], demo: true, error: null };
     return { objekte: [], demo: false, error: "Objekte konnten nicht geladen werden." };
   }
-  return { objekte: (data as Row[]).map(fromRow), demo: false, error: null };
+  return { objekte: await mitTitelbild(supabase, (data as Row[]).map(fromRow)), demo: false, error: null };
 }
 
 export async function loadObjekt(id: string, art: ObjektArt): Promise<Objekt | null> {
@@ -85,5 +86,5 @@ export async function loadObjekt(id: string, art: ObjektArt): Promise<Objekt | n
   const supabase = getSupabase();
   if (!supabase) return null;
   const { data } = await supabase.from(ART[art].tabelle).select("*").eq("id", id).maybeSingle();
-  return data ? fromRow(data as Row) : null;
+  return data ? mitDateien(supabase, fromRow(data as Row)) : null;
 }

@@ -138,12 +138,9 @@ export type Objekt = {
   /** Durchschnittlich erzielbare Monatsmiete in € (null = unbekannt) */
   miete: number | null;
   beschreibung: string | null;
-  /** Pfade relativ zu /public, das letzte Bild ist meist der Grundriss */
+  /** Aus der DB: Storage-Pfade; nach dem Laden: signierte URLs. Das letzte Bild ist meist der Grundriss */
   fotos?: string[];
-  /** Exposé-PDF, Pfad relativ zu /public */
+  /** Exposé-PDF (Storage-Pfad bzw. signierte URL) */
   expose?: string | null;
   createdAt: string;
 };
-
-/** URL eines Fotos (berücksichtigt den Base-Path von GitHub Pages) */
-export const fotoUrl = (pfad: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/${pfad}`;
