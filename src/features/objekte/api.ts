@@ -88,3 +88,18 @@ export async function loadObjekt(id: string, art: ObjektArt): Promise<Objekt | n
   const { data } = await supabase.from(ART[art].tabelle).select("*").eq("id", id).maybeSingle();
   return data ? mitDateien(supabase, fromRow(data as Row)) : null;
 }
+
+/** Mehrere Objekte einer Art auf einmal (mit Titelbild), z. B. für die Subverwaltungs-Liste. */
+export async function loadObjekteByIds(art: ObjektArt, ids: string[]): Promise<Objekt[]> {
+  const supabase = getSupabase();
+  if (!supabase || ids.length === 0) return [];
+  const { data, error } = await supabase.from(ART[art].tabelle).select("*").in("id", ids);
+  if (error || !data) return [];
+  return mitTitelbild(supabase, (data as Row[]).map(fromRow));
+}
+
+/** Setzt den Status eines Objekts (z. B. "verkauft" bei Übernahme in die Subverwaltung). */
+export async function setObjektStatus(art: ObjektArt, id: string, status: Objekt["status"]): Promise<boolean> {
+  const { error } = (await getSupabase()?.from(ART[art].tabelle).update({ status }).eq("id", id)) ?? { error: true };
+  return !error;
+}

@@ -18,11 +18,12 @@ import Typography from "@mui/material/Typography";
 import ArrowBackRounded from "@mui/icons-material/ArrowBackRounded";
 import { AppLink } from "@/components/ui/AppLink";
 import { formatArea, formatPrice } from "@/lib/format";
+import { SubverwaltungButton } from "@/features/subverwaltung/SubverwaltungButton";
 import { loadObjekt } from "./api";
 import { finanzierung, REFERENZ_HINWEIS } from "./finanzierung";
 import { ART, LABELS, type Objekt, type ObjektArt } from "./types";
 
-function Galerie({ fotos, titel }: { fotos: string[]; titel: string }) {
+export function Galerie({ fotos, titel }: { fotos: string[]; titel: string }) {
   const [aktiv, setAktiv] = useState(0);
   if (fotos.length === 0)
     return (
@@ -179,6 +180,13 @@ export function ObjektDetail() {
             >
               Exposé herunterladen (PDF)
             </Button>
+          )}
+          {!o.id.startsWith("demo-") && (
+            <SubverwaltungButton
+              art={art}
+              objekt={o}
+              onChanged={(status) => setLoaded({ id: o.id, objekt: { ...o, status } })}
+            />
           )}
           <Card>
             <Table size="medium">

@@ -6,10 +6,10 @@ const BUCKET = "objekte";
 /** Gültigkeit der signierten Links in Sekunden */
 const TTL = 60 * 60;
 
-const imBucket = (pfad: string) => pfad.replace(/^objekte\//, "");
+export const imBucket = (pfad: string) => pfad.replace(/^objekte\//, "");
 
 /** Pfade -> signierte URLs. Fehlende Dateien fallen weg. */
-async function signieren(supabase: SupabaseClient, pfade: string[]): Promise<Map<string, string>> {
+export async function signieren(supabase: SupabaseClient, pfade: string[]): Promise<Map<string, string>> {
   const urls = new Map<string, string>();
   if (pfade.length === 0) return urls;
   const { data } = await supabase.storage.from(BUCKET).createSignedUrls(pfade.map(imBucket), TTL);

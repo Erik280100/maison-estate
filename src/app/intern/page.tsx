@@ -2,6 +2,7 @@ import Typography from "@mui/material/Typography";
 import AccountBalanceRounded from "@mui/icons-material/AccountBalanceRounded";
 import ApartmentRounded from "@mui/icons-material/ApartmentRounded";
 import HandshakeRounded from "@mui/icons-material/HandshakeRounded";
+import KeyRounded from "@mui/icons-material/KeyRounded";
 import ChecklistRounded from "@mui/icons-material/ChecklistRounded";
 import CalculateRounded from "@mui/icons-material/CalculateRounded";
 import { bereiche, rechner } from "@/features/rechner/registry";
@@ -21,6 +22,13 @@ const tiles = [
     title: "Vermittlungsobjekte",
     text: "Objekte, die ihr für Dritte vermittelt, getrennt von den eigenen Objekten.",
     icon: <HandshakeRounded />,
+  },
+  {
+    href: "/intern/subverwaltung/",
+    kicker: "Verwaltung",
+    title: "Subverwaltung",
+    text: "Weitergegebene Wohnungen für Käufer verwalten: Mandate mit Monatspreis, Key Facts, Kommunikation und Schäden.",
+    icon: <KeyRounded />,
   },
   {
     href: "/intern/todos/",

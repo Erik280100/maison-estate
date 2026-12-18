@@ -21,6 +21,7 @@ import { AppLink, LinkButton } from "@/components/ui/AppLink";
 import { brand, darkTheme } from "@/theme/theme";
 
 const links = [
+  { href: "/intern/subverwaltung/", label: "Subverwaltung" },
   { href: "/intern/todos/", label: "To-dos" },
   { href: "/intern/rechner/", label: "Rechner" },
   { href: "/intern/buchhaltung/", label: "Buchhaltung" },
